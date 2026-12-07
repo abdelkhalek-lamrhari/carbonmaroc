@@ -14,6 +14,7 @@ export const RTL_LANGS: Lang[] = ["ar"]
 
 const fr = {
   vi: {
+    showcase: { title: "Configurateur", hint: "Choisis une couleur, la caisse tourne", head: "Ta caisse, ta couleur", text: "Chaque vinyle de notre stock, en 3D. Choisis une teinte et demande le devis correspondant.", cta: "Demander cette couleur" },
     ba: { title: "Avant / Après", hint: "Glisse pour comparer", before: "Avant", after: "Après" },
     process: { title: "Comment ça marche", cta: "Lancer la mission", steps: [
       { t: "Devis", d: "Tu décris ta caisse et la finition. On te répond sous 24h avec une estimation claire.", m: "Mission 1 · 24h" },
@@ -246,6 +247,7 @@ const fr = {
 
 const en: typeof fr = {
   vi: {
+    showcase: { title: "Configurator", hint: "Pick a colour, the car spins", head: "Your ride, your colour", text: "Every vinyl in our stock, in 3D. Pick a shade and request the matching quote.", cta: "Request this colour" },
     ba: { title: "Before / After", hint: "Drag to compare", before: "Before", after: "After" },
     process: { title: "How it works", cta: "Start the mission", steps: [
       { t: "Quote", d: "Describe your ride and the finish you want. We reply within 24h with a clear estimate.", m: "Mission 1 · 24h" },
@@ -478,6 +480,7 @@ const en: typeof fr = {
 
 const ar: typeof fr = {
   vi: {
+    showcase: { title: "المُكوِّن", hint: "اختر لوناً، والسيارة تدور", head: "سيارتك، لونك", text: "كل فينيل في مخزوننا، بتقنية ثلاثية الأبعاد. اختر درجة واطلب عرض السعر المناسب.", cta: "اطلب هذا اللون" },
     ba: { title: "قبل / بعد", hint: "اسحب للمقارنة", before: "قبل", after: "بعد" },
     process: { title: "كيف يتم الأمر", cta: "ابدأ المهمة", steps: [
       { t: "عرض السعر", d: "صف سيارتك واللمسة المطلوبة. نرد خلال 24 ساعة بتقدير واضح.", m: "المهمة 1 · 24 ساعة" },

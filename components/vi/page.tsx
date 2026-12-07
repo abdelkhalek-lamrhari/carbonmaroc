@@ -10,6 +10,7 @@ import { LANGS, LANG_LABELS } from "@/lib/i18n/translations"
 import { Intro } from "./intro"
 import { Rolls } from "./rolls"
 import { BeforeAfter, Process, Faq, WaFab } from "./extras"
+import { Showcase } from "./showcase"
 import "./vi.css"
 
 const WA = "https://wa.me/212604393431"
@@ -350,6 +351,7 @@ export function ViPage() {
       </div>
 
       <Rolls />
+      <Showcase />
       <BeforeAfter />
       <Process />
       <Services />
