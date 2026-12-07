@@ -1,8 +1,7 @@
 import type React from "react"
-import type { Metadata } from "next"
-import { Bebas_Neue, Urbanist, Rye } from "next/font/google"
+import type { Metadata, Viewport } from "next"
+import { Bebas_Neue, Urbanist, Rye, Archivo, Pirata_One } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
-import { Suspense } from "react"
 import { FloatingChat } from "@/components/chat/floating-chat"
 import { Toaster } from "@/components/ui/sonner"
 import { LanguageProvider } from "@/lib/i18n/language-context"
@@ -20,6 +19,19 @@ const urbanist = Urbanist({
   variable: "--font-urbanist",
 })
 
+const archivo = Archivo({
+  subsets: ["latin"],
+  weight: ["400", "500", "700", "900"],
+  style: ["normal", "italic"],
+  variable: "--font-archivo",
+})
+
+const pirata = Pirata_One({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-pirata",
+})
+
 const oldStar = Rye({
   weight: "400",
   subsets: ["latin"],
@@ -27,10 +39,19 @@ const oldStar = Rye({
 })
 
 export const metadata: Metadata = {
-  title: "Carbon Maroc | Premium Car Wrapping & Customization - Casablanca",
+  title: "Carbon Maroc — Covering & Personnalisation Auto, Casablanca",
   description:
-    "Transform your vehicle with Carbon Maroc - Casablanca's premier car wrapping and customization studio. Expert craftsmanship, premium materials, and street-style perfection.",
-  generator: "v0.app",
+    "Studio premium de covering automobile à Casablanca. Full wrap, PPF, chrome delete, céramique. Précision × Passion × Puissance.",
+  openGraph: {
+    title: "Carbon Maroc — Covering & Personnalisation Auto, Casablanca",
+    description: "Studio premium de covering automobile à Casablanca. Full wrap, PPF, chrome delete, céramique.",
+    locale: "fr_MA",
+    type: "website",
+  },
+}
+
+export const viewport: Viewport = {
+  themeColor: "#0b0820",
 }
 
 export default function RootLayout({
@@ -40,10 +61,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" className="dark">
-      <body className={`${urbanist.variable} ${bebasNeue.variable} ${oldStar.variable} font-sans antialiased`}>
+      <body className={`${urbanist.variable} ${bebasNeue.variable} ${oldStar.variable} ${archivo.variable} ${pirata.variable} font-sans antialiased`}>
         <AuthProvider>
           <LanguageProvider>
-            <Suspense fallback={null}>{children}</Suspense>
+            {children}
             <Toaster position="top-center" richColors />
             <FloatingChat />
           </LanguageProvider>

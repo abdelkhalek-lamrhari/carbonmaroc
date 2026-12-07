@@ -1,7 +1,7 @@
 "use client"
 
 import type React from "react"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { toast } from "sonner"
 import { Upload, X, CheckCircle2 } from "lucide-react"
 import { SiteHeader } from "@/components/site-header"
@@ -43,6 +43,12 @@ export default function DevisPage() {
   const [photo, setPhoto] = useState<File | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [done, setDone] = useState(false)
+
+  // Prefill the finish when arriving from the home-page Mod Shop (/devis?finish=carbone).
+  useEffect(() => {
+    const f = new URLSearchParams(window.location.search).get("finish")
+    if (f && FINISH_OPTIONS.some((o) => o.value === f)) setForm((prev) => ({ ...prev, finish: f }))
+  }, [])
 
   const set = (key: keyof typeof emptyForm, value: string) => setForm((f) => ({ ...f, [key]: value }))
 

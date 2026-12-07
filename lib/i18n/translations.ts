@@ -13,6 +13,44 @@ export const LANGS: Lang[] = ["fr", "en", "ar"]
 export const RTL_LANGS: Lang[] = ["ar"]
 
 const fr = {
+  game: {
+    boot: {
+      loading: "CHARGEMENT",
+      skip: "Appuie pour passer",
+      tips: [
+        "Astuce : un covering protège ta peinture d'origine — et se retire sans trace.",
+        "Astuce : le PPF est invisible. Ses effets, non.",
+        "Astuce : fais défiler pour conduire. Les lieux viennent à toi.",
+        "Astuce : la finition se change en direct au Mod Shop.",
+      ],
+    },
+    hud: { objective: "OBJECTIF", projects: "PROJETS", pause: "PAUSE", resume: "REPRENDRE", time: "HEURE", map: "CASA" },
+    time: { dawn: "AUBE", day: "JOUR", golden: "GOLDEN HOUR", night: "NUIT" },
+    objectives: {
+      spawn: "Fais défiler pour conduire",
+      modshop: "Entre au Mod Shop et choisis ta finition",
+      showroom: "Visite le Showroom",
+      crew: "Rencontre le Crew",
+      phone: "Décroche le téléphone",
+    },
+    locations: { spawn: "CORNICHE", modshop: "MOD SHOP", showroom: "SHOWROOM", crew: "LE CREW", phone: "TÉLÉPHONE" },
+    spawn: { welcome: "BIENVENUE À", city: "Casa Blanca", scroll: "SCROLL POUR CONDUIRE", drive: "CONDUIRE" },
+    modshop: {
+      title: "Mod Shop",
+      sub: "Choisis ta finition — la caisse se re-wrap en direct.",
+      cta: "Demander ce look",
+      finishes: { mat: "Mat", satin: "Satin", gloss: "Brillant", chrome: "Chrome", carbon: "Carbone", vice: "Vice" },
+    },
+    showroom: { title: "Showroom", sub: "Nos dernières transformations, sur plateau tournant.", all: "Toute la galerie", passed: "MISSION ACCOMPLIE" },
+    crew: { title: "Le Crew", sub: "Dix ans de rues, de vinyle et de précision." },
+    phone: { incoming: "APPEL ENTRANT…", accept: "WhatsApp", call: "Appeler", decline: "Plus tard", contacts: "CONTACTS" },
+    credits: { title: "GÉNÉRIQUE", made: "FAIT POUR LES RUES DE CASABLANCA" },
+  },
+  ui: {
+    city: "CASABLANCA, MAROC",
+    scroll: "SCROLL",
+    viewAll: "VOIR TOUTE LA GALERIE",
+  },
   nav: {
     services: "SERVICES",
     gallery: "GALERIE",
@@ -175,6 +213,44 @@ const fr = {
 }
 
 const en: typeof fr = {
+  game: {
+    boot: {
+      loading: "LOADING",
+      skip: "Tap to skip",
+      tips: [
+        "Tip: a wrap protects your factory paint — and peels off without a trace.",
+        "Tip: PPF is invisible. Its effects aren't.",
+        "Tip: scroll to drive. The locations come to you.",
+        "Tip: change the finish live at the Mod Shop.",
+      ],
+    },
+    hud: { objective: "OBJECTIVE", projects: "PROJECTS", pause: "PAUSE", resume: "RESUME", time: "TIME", map: "CASA" },
+    time: { dawn: "DAWN", day: "DAY", golden: "GOLDEN HOUR", night: "NIGHT" },
+    objectives: {
+      spawn: "Scroll to drive",
+      modshop: "Enter the Mod Shop and pick a finish",
+      showroom: "Visit the Showroom",
+      crew: "Meet the Crew",
+      phone: "Pick up the phone",
+    },
+    locations: { spawn: "CORNICHE", modshop: "MOD SHOP", showroom: "SHOWROOM", crew: "THE CREW", phone: "PHONE" },
+    spawn: { welcome: "WELCOME TO", city: "Casa Blanca", scroll: "SCROLL TO DRIVE", drive: "DRIVE" },
+    modshop: {
+      title: "Mod Shop",
+      sub: "Pick a finish — your ride re-wraps live.",
+      cta: "Request this look",
+      finishes: { mat: "Matte", satin: "Satin", gloss: "Gloss", chrome: "Chrome", carbon: "Carbon", vice: "Vice" },
+    },
+    showroom: { title: "Showroom", sub: "Our latest transformations, on the turntable.", all: "Full gallery", passed: "MISSION PASSED" },
+    crew: { title: "The Crew", sub: "Ten years of streets, vinyl and precision." },
+    phone: { incoming: "INCOMING CALL…", accept: "WhatsApp", call: "Call", decline: "Later", contacts: "CONTACTS" },
+    credits: { title: "CREDITS", made: "MADE FOR THE STREETS OF CASABLANCA" },
+  },
+  ui: {
+    city: "CASABLANCA, MOROCCO",
+    scroll: "SCROLL",
+    viewAll: "VIEW FULL GALLERY",
+  },
   nav: {
     services: "SERVICES",
     gallery: "GALLERY",
@@ -337,6 +413,44 @@ const en: typeof fr = {
 }
 
 const ar: typeof fr = {
+  game: {
+    boot: {
+      loading: "جارٍ التحميل",
+      skip: "اضغط للتخطي",
+      tips: [
+        "نصيحة: التغليف يحمي طلاء المصنع — ويُزال دون أثر.",
+        "نصيحة: فيلم PPF غير مرئي. لكن تأثيره واضح.",
+        "نصيحة: مرّر للقيادة. الأماكن تأتي إليك.",
+        "نصيحة: غيّر اللمسة النهائية مباشرة في الورشة.",
+      ],
+    },
+    hud: { objective: "الهدف", projects: "مشاريع", pause: "إيقاف", resume: "متابعة", time: "الوقت", map: "كازا" },
+    time: { dawn: "الفجر", day: "النهار", golden: "الساعة الذهبية", night: "الليل" },
+    objectives: {
+      spawn: "مرّر للقيادة",
+      modshop: "ادخل الورشة واختر لمستك",
+      showroom: "زر صالة العرض",
+      crew: "تعرّف على الفريق",
+      phone: "ارفع السماعة",
+    },
+    locations: { spawn: "الكورنيش", modshop: "الورشة", showroom: "صالة العرض", crew: "الفريق", phone: "الهاتف" },
+    spawn: { welcome: "مرحباً بك في", city: "Casa Blanca", scroll: "مرّر للقيادة", drive: "انطلق" },
+    modshop: {
+      title: "الورشة",
+      sub: "اختر لمستك النهائية — السيارة تتغلّف مباشرة.",
+      cta: "اطلب هذا المظهر",
+      finishes: { mat: "مطفي", satin: "ساتان", gloss: "لامع", chrome: "كروم", carbon: "كربون", vice: "فايس" },
+    },
+    showroom: { title: "صالة العرض", sub: "أحدث تحويلاتنا على المنصّة الدوّارة.", all: "المعرض الكامل", passed: "المهمة أُنجزت" },
+    crew: { title: "الفريق", sub: "عشر سنوات من الشوارع والفينيل والدقة." },
+    phone: { incoming: "مكالمة واردة…", accept: "واتساب", call: "اتصال", decline: "لاحقاً", contacts: "جهات الاتصال" },
+    credits: { title: "شارة النهاية", made: "صُنع لشوارع الدار البيضاء" },
+  },
+  ui: {
+    city: "الدار البيضاء، المغرب",
+    scroll: "مرّر",
+    viewAll: "عرض المعرض كاملاً",
+  },
   nav: {
     services: "الخدمات",
     gallery: "المعرض",

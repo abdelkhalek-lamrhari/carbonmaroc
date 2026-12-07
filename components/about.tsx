@@ -1,74 +1,82 @@
 "use client"
 
+import { Star } from "lucide-react"
 import { useLanguage } from "@/lib/i18n/language-context"
+import { MissionTitle } from "@/components/gta/mission-title"
+import { Sun, Palms, Skyline } from "@/components/gta/scene"
+import { Logo } from "@/components/gta/logo"
 
 export function About() {
   const { d } = useLanguage()
   return (
-    <section id="about" className="py-20 md:py-32 relative overflow-hidden">
-      <div className="absolute inset-0 grid-pattern opacity-20" />
+    <section id="about" className="relative py-24 md:py-36 overflow-hidden">
+      <div className="absolute inset-0 stripe-bg" />
+      <div className="absolute -right-32 top-10 h-[520px] w-[520px] rounded-full bg-accent/10 blur-[150px]" />
 
-      <div className="absolute -bottom-20 -left-20 w-full md:w-2/3 h-[500px] pointer-events-none hidden lg:block opacity-20 transform -rotate-12">
-        <img
-          src="/images/design-mode/showcase-about.png"
-          alt=""
-          className="w-full h-full object-contain"
-        />
-      </div>
-
-      <div className="container mx-auto px-4 lg:px-8 relative z-10">
-        <div className="max-w-6xl mx-auto">
-          <div className="space-y-16 md:space-y-20">
-            <div className="space-y-6 md:space-y-8">
-              <div className="inline-block transform -rotate-2 px-6 md:px-8 py-2 md:py-3 bg-accent/10 border-t-4 md:border-t-8 border-accent">
-                <span className="font-display text-accent text-sm md:text-lg tracking-[0.3em]">{d.about.badge}</span>
+      <div className="container relative z-10 mx-auto px-4 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          {/* Art panel — a mini "loading screen" */}
+          <div className="lg:col-span-5 order-2 lg:order-1">
+            <div className="panel floaty aspect-[4/5] -rotate-2" style={{ ["--r" as string]: "-2deg" }}>
+              <div className="absolute inset-0 gradient-bg" />
+              <div className="absolute inset-0 grid-pattern" />
+              <div className="absolute left-1/2 top-[14%] w-[70%] -translate-x-1/2">
+                <Sun className="w-full h-auto" />
               </div>
-              <h2 className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-[10rem] font-black tracking-tight leading-none">
-                <span className="block text-white transform rotate-1 inline-block">{d.about.title1}</span>
-                <span className="block text-accent neon-text -ml-4 md:-ml-8">{d.about.title2}</span>
-              </h2>
+              <div className="absolute inset-x-0 bottom-[20%]">
+                <Skyline className="w-full h-[120px]" />
+              </div>
+              <div className="absolute inset-x-0 bottom-[12%]">
+                <Palms className="w-full h-[200px]" />
+              </div>
+              <div className="absolute inset-x-0 bottom-0 h-[13%] bg-night">
+                <div className="gta-line" />
+              </div>
+              <div className="absolute inset-x-0 bottom-[4%] flex justify-center">
+                <Logo wordmarkClassName="text-2xl" className="h-12" />
+              </div>
+              <div className="absolute left-4 top-4 sticker font-display px-3 py-1 text-xs tracking-[0.25em]">{d.ui.city}</div>
+            </div>
+          </div>
+
+          {/* Copy */}
+          <div className="lg:col-span-7 order-1 lg:order-2 space-y-8">
+            <MissionTitle eyebrow={d.about.badge} line1={d.about.title1} line2={d.about.title2} />
+
+            <p className="text-2xl md:text-3xl lg:text-[2.1rem] leading-tight text-white font-light">
+              {d.about.leadPre}
+              <span className="gta-text font-semibold">{d.about.leadHighlight}</span>.
+            </p>
+
+            <div className="grid gap-5 text-muted-foreground text-lg leading-relaxed">
+              <p className="border-s-2 border-primary/70 ps-5">{d.about.para2}</p>
+              <p className="border-s-2 border-accent/70 ps-5">{d.about.para3}</p>
             </div>
 
-            <div className="space-y-8 md:space-y-12">
-              <div className="transform -rotate-1 bg-white/5 border-l-4 md:border-l-8 border-primary p-6 md:p-10 backdrop-blur-sm">
-                <p className="text-2xl md:text-3xl lg:text-4xl text-white leading-relaxed font-light">
-                  {d.about.leadPre}
-                  <span className="text-primary font-bold neon-text">{d.about.leadHighlight}</span>.
-                </p>
-              </div>
-
-              <div className="transform rotate-1 bg-white/5 border-r-4 md:border-r-8 border-secondary p-6 md:p-10 backdrop-blur-sm ml-auto max-w-4xl">
-                <p className="text-lg md:text-xl text-gray-300 leading-relaxed">{d.about.para2}</p>
-              </div>
-
-              <div className="transform -rotate-1 bg-white/5 border-l-4 md:border-l-8 border-accent p-6 md:p-10 backdrop-blur-sm max-w-4xl">
-                <p className="text-lg md:text-xl text-gray-300 leading-relaxed">{d.about.para3}</p>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 pt-8 md:pt-12">
-              <div className="sticker bg-primary/10 border-4 border-primary p-8 md:p-10 backdrop-blur-sm">
-                <div className="font-display text-6xl md:text-8xl text-primary neon-text">500+</div>
-                <div className="font-display text-base md:text-lg text-white tracking-[0.2em] mt-3 md:mt-4">
-                  {d.about.statCars}
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2">
+              <StatCard value="500+" label={d.about.statCars} />
+              <StatCard value="10+" label={d.about.statYears} />
+              <div className="glow-card p-6 col-span-2 sm:col-span-1">
+                <div className="flex gap-1 text-gold">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} className="h-7 w-7 fill-current" />
+                  ))}
                 </div>
-              </div>
-              <div className="sticker bg-secondary/10 border-4 border-secondary p-8 md:p-10 backdrop-blur-sm">
-                <div className="font-display text-6xl md:text-8xl text-secondary neon-text">10+</div>
-                <div className="font-display text-base md:text-lg text-white tracking-[0.2em] mt-3 md:mt-4">
-                  {d.about.statYears}
-                </div>
-              </div>
-              <div className="sticker bg-accent/10 border-4 border-accent p-8 md:p-10 backdrop-blur-sm sm:col-span-2 lg:col-span-1">
-                <div className="font-display text-6xl md:text-8xl text-accent neon-text">100%</div>
-                <div className="font-display text-base md:text-lg text-white tracking-[0.2em] mt-3 md:mt-4">
-                  {d.about.statSatisfaction}
-                </div>
+                <div className="font-display mt-3 text-sm tracking-[0.25em] text-white/70">{d.about.statSatisfaction}</div>
               </div>
             </div>
           </div>
         </div>
       </div>
     </section>
+  )
+}
+
+function StatCard({ value, label }: { value: string; label: string }) {
+  return (
+    <div className="glow-card p-6">
+      <div className="font-display text-5xl sm:text-6xl leading-none gta-text">{value}</div>
+      <div className="font-display mt-3 text-sm tracking-[0.25em] text-white/70">{label}</div>
+    </div>
   )
 }

@@ -1,11 +1,12 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useState, useCallback } from "react"
 import Link from "next/link"
-import { X } from "lucide-react"
+import { X, ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react"
 import { useLanguage } from "@/lib/i18n/language-context"
 import { supabase } from "@/lib/supabase/client"
 import { finishLabel, type Project } from "@/lib/supabase/types"
+import { MissionTitle } from "@/components/gta/mission-title"
 
 type GalleryItem = { src: string; title: string; category: string }
 
@@ -48,10 +49,14 @@ const galleryImages: GalleryItem[] = [
   },
 ]
 
+// Loading-screen collage: first tile is a wide feature, the rest tile in.
+const spans = ["md:col-span-2 md:row-span-2", "", "", "md:col-span-2", "", "", ""]
+const tilts = ["-rotate-1", "rotate-1", "-rotate-[0.6deg]", "rotate-[0.8deg]", "-rotate-1", "rotate-1", "-rotate-[0.6deg]"]
+
 export function Gallery() {
   const { d } = useLanguage()
   const [activeFilter, setActiveFilter] = useState("All")
-  const [lightboxImage, setLightboxImage] = useState<number | null>(null)
+  const [lightbox, setLightbox] = useState<number | null>(null)
   const [projects, setProjects] = useState<Project[] | null>(null)
 
   // Fetch published projects from Supabase; fall back to the static list if empty/error.
@@ -72,167 +77,145 @@ export function Gallery() {
     ? projects!.map((p) => ({ src: p.image_url || "/placeholder.svg", title: p.title, category: p.finish }))
     : galleryImages
 
-  // Display labels: DB → finish labels; fallback → translated category labels.
-  const labelFor = (cat: string) => (usingDb ? finishLabel(cat) : d.gallery.categories[cat] ?? cat)
+  const labelFor = (cat: string) => (usingDb ? finishLabel(cat) : (d.gallery.categories[cat] ?? cat))
   const filterLabel = (key: string) => (key === "All" ? d.gallery.filterAll : labelFor(key))
-  const catLabel = (cat: string) => labelFor(cat)
 
   const filters = usingDb
     ? ["All", ...Array.from(new Set(projects!.map((p) => p.finish)))]
     : ["All", "Full Wrap", "Chrome Delete", "Custom Graphics", "Interior Customization"]
 
-  const filteredImages = activeFilter === "All" ? items : items.filter((img) => img.category === activeFilter)
+  const filtered = activeFilter === "All" ? items : items.filter((img) => img.category === activeFilter)
 
-  const openLightbox = (index: number) => setLightboxImage(index)
-  const closeLightbox = () => setLightboxImage(null)
-  const nextImage = () => setLightboxImage((prev) => (prev !== null ? (prev + 1) % filteredImages.length : null))
-  const prevImage = () =>
-    setLightboxImage((prev) => (prev !== null ? (prev - 1 + filteredImages.length) % filteredImages.length : null))
+  const close = useCallback(() => setLightbox(null), [])
+  const next = useCallback(() => setLightbox((p) => (p !== null ? (p + 1) % filtered.length : null)), [filtered.length])
+  const prev = useCallback(
+    () => setLightbox((p) => (p !== null ? (p - 1 + filtered.length) % filtered.length : null)),
+    [filtered.length],
+  )
+
+  // Keyboard nav for the lightbox.
+  useEffect(() => {
+    if (lightbox === null) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close()
+      if (e.key === "ArrowRight") next()
+      if (e.key === "ArrowLeft") prev()
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [lightbox, close, next, prev])
 
   return (
-    <section id="gallery" className="py-20 md:py-32 relative overflow-hidden bg-black/50">
-      <div className="absolute inset-0 stripe-bg" />
+    <section id="gallery" className="relative py-24 md:py-36 overflow-hidden bg-night/40">
+      <div className="absolute inset-x-0 top-0 gta-line opacity-60" />
+      <div className="absolute left-1/2 top-0 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-secondary/10 blur-[160px]" />
 
-      <div className="absolute top-20 left-0 w-96 h-96 bg-primary/5 blur-[100px] rounded-full" />
-      <div className="absolute bottom-20 right-0 w-96 h-96 bg-secondary/5 blur-[100px] rounded-full" />
-
-      <div className="container mx-auto px-4 lg:px-8 relative z-10">
-        <div className="mb-16 md:mb-24 space-y-6 md:space-y-8">
-          <div className="inline-block transform rotate-2 px-6 md:px-8 py-2 md:py-3 bg-secondary/10 border-r-4 md:border-r-8 border-secondary">
-            <span className="font-display text-secondary text-sm md:text-lg tracking-[0.3em]">{d.gallery.badge}</span>
+      <div className="container relative z-10 mx-auto px-4 lg:px-8">
+        <div className="mb-10 md:mb-14 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+          <div>
+            <MissionTitle eyebrow={d.gallery.badge} line1={d.gallery.title} />
+            <p className="mt-4 max-w-xl text-lg md:text-xl text-muted-foreground">{d.gallery.subtitle}</p>
           </div>
-          <h2 className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-[10rem] font-black tracking-tight leading-none">
-            <span className="block text-white transform -rotate-1 inline-block">{d.gallery.title}</span>
-          </h2>
-          <p className="text-lg md:text-2xl text-gray-400 max-w-2xl transform rotate-1 inline-block ml-4 md:ml-8">
-            {d.gallery.subtitle}
-          </p>
+
+          <div className="flex flex-wrap gap-2">
+            {filters.map((f) => {
+              const active = activeFilter === f
+              return (
+                <button
+                  key={f}
+                  onClick={() => setActiveFilter(f)}
+                  className={`font-display rounded-full px-5 py-2.5 text-sm md:text-base tracking-[0.18em] transition-all ${
+                    active
+                      ? "bg-[image:var(--gta-warm)] text-white shadow-[0_8px_24px_-8px_rgba(255,42,138,0.9)]"
+                      : "border border-white/15 bg-night/50 text-white/75 hover:border-accent hover:text-white"
+                  }`}
+                >
+                  {filterLabel(f)}
+                </button>
+              )
+            })}
+          </div>
         </div>
 
-        <div className="flex flex-wrap gap-3 md:gap-4 mb-12 md:mb-16">
-          {filters.map((filter, index) => (
+        <div className="grid grid-cols-1 md:grid-cols-4 auto-rows-[220px] md:auto-rows-[240px] gap-5">
+          {filtered.map((img, i) => (
             <button
-              key={filter}
-              onClick={() => setActiveFilter(filter)}
-              className={`px-6 md:px-8 py-3 md:py-4 font-display tracking-[0.2em] text-base md:text-lg transition-all transform ${
-                index % 2 === 0 ? "rotate-1" : "-rotate-1"
-              } hover:rotate-0 hover:scale-110 ${
-                activeFilter === filter
-                  ? "bg-primary text-black border-4 border-primary shadow-[0_0_30px_rgba(var(--primary),0.5)]"
-                  : "bg-white/5 text-gray-300 border-4 border-white/20 hover:border-primary/50"
-              }`}
+              key={`${img.src}-${i}`}
+              onClick={() => setLightbox(i)}
+              className={`panel group text-start ${spans[i % spans.length]} ${tilts[i % tilts.length]} hover:rotate-0 hover:z-10 transition-transform duration-500`}
             >
-              {filterLabel(filter)}
+              <img
+                src={img.src || "/placeholder.svg"}
+                alt={img.title}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-night via-night/40 to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />
+              <div className="absolute inset-x-0 bottom-0 p-5 md:p-6">
+                <span className="sticker font-display px-3 py-1 text-[11px] tracking-[0.25em]">{labelFor(img.category)}</span>
+                <h3 className="font-display mt-3 text-2xl md:text-3xl leading-none text-white drop-shadow-[0_2px_0_rgba(0,0,0,0.8)]">
+                  {img.title}
+                </h3>
+              </div>
             </button>
           ))}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-          {filteredImages.map((image, index) => (
-            <div
-              key={index}
-              onClick={() => openLightbox(index)}
-              className={`group relative aspect-[4/3] overflow-hidden cursor-pointer transform transition-all duration-500 hover:scale-105 ${
-                index % 2 === 0 ? "md:-rotate-2 hover:rotate-0" : "md:rotate-2 hover:rotate-0"
-              }`}
-              style={{
-                clipPath: "polygon(2% 0, 100% 0, 98% 100%, 0 100%)",
-              }}
-            >
-              <div className="absolute inset-0 border-4 border-primary/0 group-hover:border-primary/100 transition-all z-10" />
-              <img
-                src={image.src || "/placeholder.svg"}
-                alt={image.title}
-                className="w-full h-full object-cover transition-all duration-700 group-hover:scale-125 group-hover:rotate-3"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-300">
-                <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8 transform translate-y-4 group-hover:translate-y-0 transition-transform">
-                  <div className="inline-block px-4 md:px-6 py-1 md:py-2 bg-primary border-4 border-primary mb-3 md:mb-4 transform -rotate-2">
-                    <span className="font-display text-black text-xs md:text-sm tracking-[0.2em]">
-                      {catLabel(image.category)}
-                    </span>
-                  </div>
-                  <h3 className="font-display text-2xl md:text-4xl text-white transform rotate-1">{image.title}</h3>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-12 md:mt-16 flex justify-center">
-          <Link
-            href="/realisations"
-            className="inline-block font-display tracking-[0.2em] text-base md:text-lg px-8 md:px-10 py-4 md:py-5 bg-primary text-black border-4 border-primary transform -rotate-1 hover:rotate-0 hover:scale-105 transition-all shadow-[0_0_30px_rgba(var(--primary),0.4)]"
-          >
-            VOIR TOUTE LA GALERIE →
+        <div className="mt-12 flex justify-center">
+          <Link href="/realisations" className="btn-gta font-display inline-flex items-center gap-2 px-8 py-4 text-lg tracking-[0.2em]">
+            {d.ui.viewAll} <ArrowUpRight className="h-5 w-5" />
           </Link>
         </div>
       </div>
 
-      {lightboxImage !== null && (
+      {lightbox !== null && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-sm animate-in fade-in duration-300"
-          onClick={closeLightbox}
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-night/95 backdrop-blur-md animate-in fade-in duration-200"
+          onClick={close}
+          role="dialog"
+          aria-modal="true"
         >
-          {/* Dramatic light beams effect */}
-          <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <div className="absolute top-0 left-1/4 w-1 h-full bg-gradient-to-b from-primary/30 via-primary/10 to-transparent blur-xl" />
-            <div className="absolute top-0 right-1/3 w-1 h-full bg-gradient-to-b from-secondary/30 via-secondary/10 to-transparent blur-xl" />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,black_100%)]" />
-          </div>
+          <div className="absolute inset-0 pointer-events-none gradient-bg opacity-40" />
 
-          {/* Close button */}
           <button
-            onClick={closeLightbox}
-            className="absolute top-4 right-4 md:top-8 md:right-8 z-50 p-3 md:p-4 bg-white/10 hover:bg-primary border-2 border-white/20 hover:border-primary transition-all group"
+            onClick={close}
+            className="absolute top-4 right-4 md:top-8 md:right-8 z-10 grid h-12 w-12 place-items-center rounded-full border border-white/20 bg-night/70 text-white hover:border-primary hover:text-primary transition-colors"
+            aria-label="Close"
           >
-            <X className="w-6 h-6 md:w-8 md:h-8 text-white group-hover:text-black transition-colors" />
-          </button>
-
-          {/* Navigation buttons */}
-          <button
-            onClick={(e) => {
-              e.stopPropagation()
-              prevImage()
-            }}
-            className="absolute left-4 md:left-8 z-50 p-3 md:p-4 bg-white/10 hover:bg-primary border-2 border-white/20 hover:border-primary transition-all group"
-          >
-            <span className="text-2xl md:text-4xl text-white group-hover:text-black font-display">‹</span>
+            <X className="h-6 w-6" />
           </button>
 
           <button
             onClick={(e) => {
               e.stopPropagation()
-              nextImage()
+              prev()
             }}
-            className="absolute right-4 md:right-8 z-50 p-3 md:p-4 bg-white/10 hover:bg-primary border-2 border-white/20 hover:border-primary transition-all group"
+            className="absolute left-3 md:left-8 z-10 grid h-12 w-12 place-items-center rounded-full border border-white/20 bg-night/70 text-white hover:border-accent hover:text-accent transition-colors"
+            aria-label="Previous"
           >
-            <span className="text-2xl md:text-4xl text-white group-hover:text-black font-display">›</span>
+            <ChevronLeft className="h-7 w-7" />
+          </button>
+          <button
+            onClick={(e) => {
+              e.stopPropagation()
+              next()
+            }}
+            className="absolute right-3 md:right-8 z-10 grid h-12 w-12 place-items-center rounded-full border border-white/20 bg-night/70 text-white hover:border-accent hover:text-accent transition-colors"
+            aria-label="Next"
+          >
+            <ChevronRight className="h-7 w-7" />
           </button>
 
-          {/* Image container with spotlight effect */}
-          <div className="relative max-w-7xl max-h-[90vh] mx-4 md:mx-8" onClick={(e) => e.stopPropagation()}>
-            {/* Spotlight glow */}
-            <div className="absolute -inset-20 bg-gradient-radial from-primary/20 via-transparent to-transparent blur-3xl" />
-
-            <img
-              src={filteredImages[lightboxImage].src || "/placeholder.svg"}
-              alt={filteredImages[lightboxImage].title}
-              className="relative max-w-full max-h-[90vh] object-contain shadow-[0_0_100px_rgba(var(--primary),0.3)] border-4 border-primary/50"
-            />
-
-            {/* Image info with dramatic styling */}
-            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black via-black/80 to-transparent p-6 md:p-8">
-              <div className="inline-block px-4 md:px-6 py-1 md:py-2 bg-primary border-4 border-primary mb-2 md:mb-3 transform -rotate-1">
-                <span className="font-display text-black text-xs md:text-sm tracking-[0.2em]">
-                  {catLabel(filteredImages[lightboxImage].category)}
-                </span>
-              </div>
-              <h3 className="font-display text-2xl md:text-5xl text-white transform rotate-1 inline-block">
-                {filteredImages[lightboxImage].title}
-              </h3>
-            </div>
-          </div>
+          <figure className="panel relative mx-4 md:mx-16 max-w-6xl max-h-[88vh]" onClick={(e) => e.stopPropagation()}>
+            <img src={filtered[lightbox].src || "/placeholder.svg"} alt={filtered[lightbox].title} className="max-h-[88vh] w-auto object-contain" />
+            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night via-night/80 to-transparent p-6 md:p-8">
+              <span className="sticker font-display px-3 py-1 text-xs tracking-[0.25em]">{labelFor(filtered[lightbox].category)}</span>
+              <h3 className="font-display mt-3 text-3xl md:text-5xl leading-none text-white">{filtered[lightbox].title}</h3>
+              <span className="font-display mt-2 block text-sm tracking-[0.3em] text-white/50">
+                {lightbox + 1} / {filtered.length}
+              </span>
+            </figcaption>
+          </figure>
         </div>
       )}
     </section>

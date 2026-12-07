@@ -1,108 +1,112 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
-import { ChevronDown } from "lucide-react"
 import { useEffect, useState } from "react"
 import Link from "next/link"
+import { Star } from "lucide-react"
 import { useLanguage } from "@/lib/i18n/language-context"
+import { Sun, Palms, Skyline, HeroCar } from "@/components/gta/scene"
 
 export function Hero() {
   const { d } = useLanguage()
-  const [scrollY, setScrollY] = useState(0)
+  const [y, setY] = useState(0)
 
   useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY)
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
+    const onScroll = () => setY(window.scrollY)
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden gradient-bg">
+    <section className="relative min-h-[100svh] overflow-hidden gradient-bg">
+      {/* ── Sky layers ─────────────────────────────── */}
       <div className="absolute inset-0 grid-pattern" />
 
+      {/* sun */}
       <div
-        className="absolute -right-20 md:right-0 top-0 w-full md:w-[70%] h-full z-0 opacity-20 md:opacity-30"
-        style={{ transform: `translateY(${scrollY * 0.3}px) rotate(-5deg)` }}
+        className="absolute start-[60%] top-[12%] w-[min(54vw,400px)] md:start-[42%] md:top-[12%] md:w-[min(42vw,560px)]"
+        style={{ transform: `translateY(${y * 0.12}px)` }}
       >
-        <img
-          src="/images/design-mode/carbonmaroc.jpg"
-          alt=""
-          className="w-full h-full object-cover"
-        />
+        <Sun className="w-full h-auto" />
       </div>
 
-      <div className="absolute -bottom-5 -right-5 md:-bottom-10 md:-right-10 w-[80%] sm:w-[60%] md:w-[50%] lg:w-[45%] h-[40%] sm:h-[50%] md:h-[60%] z-20 offset-image">
-        <img
-          src="/images/design-mode/showcase-car.png"
-          alt="Featured Car"
-          className="w-full h-full object-contain object-bottom"
-          style={{ transform: `translateX(${scrollY * 0.1}px)` }}
-        />
+      {/* skyline */}
+      <div className="absolute inset-x-0 bottom-[14%] md:bottom-[9%]" style={{ transform: `translateY(${y * 0.06}px)` }}>
+        <Skyline className="w-full h-[160px] md:h-[280px]" />
       </div>
 
-      <div className="absolute top-32 right-12 z-30 sticker bg-secondary px-6 py-3 hidden lg:block">
-        <span className="font-display text-black text-2xl">CASA BLANCA</span>
+      {/* road */}
+      <div className="absolute inset-x-0 bottom-0 h-[14%] md:h-[9%] bg-night">
+        <div className="absolute inset-x-0 top-0 gta-line opacity-90" />
+        <div className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 bg-[repeating-linear-gradient(90deg,#ffd23f_0_48px,transparent_48px_96px)] opacity-70" />
       </div>
 
-      <div className="relative z-10 container mx-auto px-4 lg:px-8 pt-32 pb-20">
-        <div className="max-w-4xl space-y-10">
-          <div className="space-y-4">
-            <h1 className="font-display text-[3.5rem] sm:text-[5rem] md:text-[8rem] lg:text-[12rem] font-black leading-[0.85] tracking-tight">
-              <span className="block text-white text-reveal" style={{ animationDelay: "0.1s" }}>
-                CARBON
-              </span>
-              <span className="block text-primary neon-text text-reveal" style={{ animationDelay: "0.3s" }}>
-                MAROC
-              </span>
-            </h1>
+      {/* palms */}
+      <div className="absolute inset-x-0 bottom-[12%] md:bottom-[8%] pointer-events-none">
+        <Palms className="w-full h-[180px] md:h-[360px] sway" />
+      </div>
 
-            <div className="inline-block transform -rotate-2 bg-primary/20 border-l-4 border-primary px-4 py-3 md:px-6 md:py-4 backdrop-blur-sm ml-2 md:ml-4">
-              <p className="text-base sm:text-xl md:text-2xl text-white font-bold tracking-wide">
-                {d.hero.tagline}
-              </p>
-            </div>
+      {/* car */}
+      <div
+        className="absolute bottom-[9%] md:bottom-[5%] end-[-8%] md:end-[1%] w-[112%] sm:w-[80%] md:w-[56%] lg:w-[50%] max-w-[960px] pointer-events-none rtl:-scale-x-100"
+        style={{ translate: `calc(${y * -0.08}px * var(--dir, 1)) 0` }}
+      >
+        <HeroCar className="w-full h-auto drop-shadow-[0_40px_60px_rgba(0,0,0,0.6)]" />
+      </div>
+
+      {/* ── Copy ────────────────────────────────────── */}
+      <div className="relative z-10 container mx-auto px-4 lg:px-8 pt-28 md:pt-36 pb-[62%] sm:pb-[40%] md:pb-44">
+        <div className="max-w-3xl">
+          <div className="rise inline-flex items-center gap-3 rounded-full border border-white/15 bg-night/50 px-4 py-2 backdrop-blur-md">
+            <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_12px_#3fe0ff]" />
+            <span className="font-display text-sm tracking-[0.3em] text-white/90">{d.ui.city}</span>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-4 items-start">
-            <Link href="/rendez-vous" className="w-full sm:w-auto">
-              <Button
-                size="lg"
-                className="w-full sm:w-auto text-lg md:text-xl px-8 md:px-12 py-6 md:py-8 font-display tracking-[0.2em] bg-primary hover:bg-primary/90 text-black border-4 border-primary aggressive-pulse transform hover:scale-105 transition-transform"
-              >
-                {d.hero.bookNow}
-              </Button>
+          <h1 className="mission-title mt-6 text-[clamp(4.5rem,14vw,11rem)]" style={{ animationDelay: "0.1s" }}>
+            <span className="block text-white rise" style={{ animationDelay: "0.05s" }}>
+              CARBON
+            </span>
+            <span className="block gta-text rise" style={{ animationDelay: "0.2s" }}>
+              MAROC
+            </span>
+          </h1>
+
+          <p className="rise mt-4 font-display text-xl sm:text-2xl md:text-3xl tracking-[0.2em] text-white/85" style={{ animationDelay: "0.3s" }}>
+            {d.hero.tagline}
+          </p>
+
+          <div className="rise mt-8 flex flex-col sm:flex-row gap-4" style={{ animationDelay: "0.4s" }}>
+            <Link href="/rendez-vous" className="btn-gta font-display aggressive-pulse px-9 py-4 text-center text-xl tracking-[0.2em]">
+              {d.hero.bookNow}
             </Link>
-            <a href="#gallery" className="w-full sm:w-auto">
-              <Button
-                size="lg"
-                variant="outline"
-                className="w-full sm:w-auto text-lg md:text-xl px-8 md:px-12 py-6 md:py-8 font-display tracking-[0.2em] border-4 border-white/40 hover:border-secondary hover:bg-secondary/20 transition-all bg-transparent transform hover:-rotate-1"
-              >
-                {d.hero.gallery}
-              </Button>
+            <a href="#gallery" className="btn-ghost font-display px-9 py-4 text-center text-xl tracking-[0.2em] text-white">
+              {d.hero.gallery}
             </a>
           </div>
 
-          <div className="flex flex-wrap gap-6 md:gap-8 pt-8">
-            <div className="transform rotate-2">
-              <div className="text-4xl md:text-5xl font-display text-primary neon-text">500+</div>
-              <div className="text-xs md:text-sm text-gray-400 uppercase tracking-widest">{d.hero.statProjects}</div>
-            </div>
-            <div className="transform -rotate-1">
-              <div className="text-4xl md:text-5xl font-display text-secondary neon-text">10+</div>
-              <div className="text-xs md:text-sm text-gray-400 uppercase tracking-widest">{d.hero.statYears}</div>
-            </div>
-            <div className="transform rotate-1">
-              <div className="text-4xl md:text-5xl font-display text-accent neon-text">100%</div>
-              <div className="text-xs md:text-sm text-gray-400 uppercase tracking-widest">{d.hero.statQuality}</div>
+          <div className="rise mt-10 flex flex-wrap gap-3" style={{ animationDelay: "0.5s" }}>
+            <Stat value="500+" label={d.hero.statProjects} />
+            <Stat value="10+" label={d.hero.statYears} />
+            <div className="hud-chip">
+              <div className="flex items-center gap-1 text-gold">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="h-5 w-5 fill-current" />
+                ))}
+              </div>
+              <div className="mt-1 text-[11px] uppercase tracking-[0.25em] text-white/60">{d.hero.statQuality}</div>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-bounce glitch">
-        <ChevronDown className="w-10 h-10 text-primary" strokeWidth={3} />
-      </div>
     </section>
+  )
+}
+
+function Stat({ value, label }: { value: string; label: string }) {
+  return (
+    <div className="hud-chip">
+      <div className="font-display text-3xl md:text-4xl leading-none gta-text-warm">{value}</div>
+      <div className="mt-1 text-[11px] uppercase tracking-[0.25em] text-white/60">{label}</div>
+    </div>
   )
 }
