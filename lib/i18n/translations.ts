@@ -14,6 +14,20 @@ export const RTL_LANGS: Lang[] = ["ar"]
 
 const fr = {
   vi: {
+    ba: { title: "Avant / Après", hint: "Glisse pour comparer", before: "Avant", after: "Après" },
+    process: { title: "Comment ça marche", cta: "Lancer la mission", steps: [
+      { t: "Devis", d: "Tu décris ta caisse et la finition. On te répond sous 24h avec une estimation claire.", m: "Mission 1 · 24h" },
+      { t: "Design", d: "On valide ensemble la couleur, la finition et les détails : chrome delete, jantes, intérieur.", m: "Mission 2 · 48h" },
+      { t: "Pose", d: "Préparation, décontamination, pose en atelier fermé. Vinyle coulé premium, bords rentrés.", m: "Mission 3 · 2–4 jours" },
+      { t: "Livraison", d: "Contrôle qualité, conseils d'entretien, garantie 5 ans. Ta caisse sort du showroom.", m: "Mission accomplie" },
+    ] },
+    faq: { title: "Questions fréquentes", items: [
+      { q: "Combien de temps dure un covering ?", a: "Un vinyle coulé premium tient 5 à 7 ans en extérieur avec un entretien normal. On garantit la pose 5 ans." },
+      { q: "Est-ce que ça abîme la peinture ?", a: "Non. Le vinyle protège la peinture d'origine des rayures et UV, et se retire sans trace sur une peinture d'usine." },
+      { q: "Combien de temps prend la pose ?", a: "Un covering complet prend 2 à 4 jours selon le véhicule et la finition. Un chrome delete ou un PPF partiel se fait en une journée." },
+      { q: "Quelle différence entre covering et PPF ?", a: "Le covering change la couleur et la finition. Le PPF est un film transparent épais dédié à la protection contre les éclats et rayures. On peut combiner les deux." },
+      { q: "Comment entretenir un vinyle ?", a: "Lavage à la main ou jet basse pression, pas de rouleaux. Pas de polish abrasif. Un traitement céramique compatible prolonge la tenue." },
+    ] },
     rolls: { title: "Vinyles", hint: "Survole un rouleau pour le dérouler", text: "Vinyle premium coulé, garanti 5 ans, pose en atelier à Casablanca.", cta: "Demander ce vinyle", finishes: { gloss: "Brillant", satin: "Satin", matte: "Mat", metallic: "Métallisé", chrome: "Chrome" } },
     nav: { cta: "Devis gratuit", menu: "Menu", close: "Fermer", account: "Mon compte", login: "Connexion" },
     hero: { tag: "Covering & personnalisation automobile · Casablanca", cta: "Prendre rendez-vous" },
@@ -232,6 +246,20 @@ const fr = {
 
 const en: typeof fr = {
   vi: {
+    ba: { title: "Before / After", hint: "Drag to compare", before: "Before", after: "After" },
+    process: { title: "How it works", cta: "Start the mission", steps: [
+      { t: "Quote", d: "Describe your ride and the finish you want. We reply within 24h with a clear estimate.", m: "Mission 1 · 24h" },
+      { t: "Design", d: "We lock colour, finish and details together: chrome delete, wheels, interior.", m: "Mission 2 · 48h" },
+      { t: "Install", d: "Prep, decontamination, installation in a closed bay. Premium cast vinyl, tucked edges.", m: "Mission 3 · 2–4 days" },
+      { t: "Delivery", d: "Quality check, care advice, 5-year warranty. Your ride leaves showroom fresh.", m: "Mission passed" },
+    ] },
+    faq: { title: "FAQ", items: [
+      { q: "How long does a wrap last?", a: "A premium cast vinyl lasts 5 to 7 years outdoors with normal care. Our installation is guaranteed for 5 years." },
+      { q: "Does it damage the paint?", a: "No. Vinyl protects the factory paint from scratches and UV, and removes cleanly from OEM paint." },
+      { q: "How long does installation take?", a: "A full wrap takes 2 to 4 days depending on the vehicle and finish. A chrome delete or partial PPF is done in a day." },
+      { q: "Wrap vs PPF?", a: "A wrap changes colour and finish. PPF is a thick clear film built for protection against chips and scratches. Both can be combined." },
+      { q: "How do I care for vinyl?", a: "Hand wash or low-pressure rinse, no brush car washes, no abrasive polish. A compatible ceramic coating extends its life." },
+    ] },
     rolls: { title: "Vinyls", hint: "Hover a roll to unroll it", text: "Premium cast vinyl, 5-year warranty, installed at our Casablanca shop.", cta: "Request this vinyl", finishes: { gloss: "Gloss", satin: "Satin", matte: "Matte", metallic: "Metallic", chrome: "Chrome" } },
     nav: { cta: "Free quote", menu: "Menu", close: "Close", account: "My account", login: "Log in" },
     hero: { tag: "Car wrapping & customization · Casablanca", cta: "Book an appointment" },
@@ -450,6 +478,20 @@ const en: typeof fr = {
 
 const ar: typeof fr = {
   vi: {
+    ba: { title: "قبل / بعد", hint: "اسحب للمقارنة", before: "قبل", after: "بعد" },
+    process: { title: "كيف يتم الأمر", cta: "ابدأ المهمة", steps: [
+      { t: "عرض السعر", d: "صف سيارتك واللمسة المطلوبة. نرد خلال 24 ساعة بتقدير واضح.", m: "المهمة 1 · 24 ساعة" },
+      { t: "التصميم", d: "نحدد معاً اللون واللمسة والتفاصيل: إزالة الكروم، الجنوط، الداخلية.", m: "المهمة 2 · 48 ساعة" },
+      { t: "التركيب", d: "تحضير، تنظيف، تركيب في ورشة مغلقة. فينيل مصبوب فاخر، حواف مطوية.", m: "المهمة 3 · 2–4 أيام" },
+      { t: "التسليم", d: "فحص الجودة، نصائح العناية، ضمان 5 سنوات. سيارتك تخرج كأنها من المعرض.", m: "المهمة أُنجزت" },
+    ] },
+    faq: { title: "أسئلة شائعة", items: [
+      { q: "كم يدوم التغليف؟", a: "الفينيل المصبوب الفاخر يدوم 5 إلى 7 سنوات في الخارج مع عناية عادية. نضمن التركيب 5 سنوات." },
+      { q: "هل يضر بالطلاء؟", a: "لا. الفينيل يحمي طلاء المصنع من الخدوش والأشعة فوق البنفسجية، ويُزال دون أثر." },
+      { q: "كم يستغرق التركيب؟", a: "التغليف الكامل يستغرق 2 إلى 4 أيام حسب السيارة واللمسة. إزالة الكروم أو PPF جزئي في يوم واحد." },
+      { q: "الفرق بين التغليف و PPF؟", a: "التغليف يغير اللون واللمسة. PPF فيلم شفاف سميك للحماية من الخدوش والصدمات. يمكن الجمع بينهما." },
+      { q: "كيف أعتني بالفينيل؟", a: "غسيل يدوي أو ضغط منخفض، بدون فرش، بدون تلميع كاشط. طلاء سيراميك متوافق يطيل عمره." },
+    ] },
     rolls: { title: "الفينيل", hint: "مرّر فوق لفافة لفردها", text: "فينيل مصبوب فاخر، ضمان 5 سنوات، تركيب في ورشتنا بالدار البيضاء.", cta: "اطلب هذا الفينيل", finishes: { gloss: "لامع", satin: "ساتان", matte: "مطفي", metallic: "معدني", chrome: "كروم" } },
     nav: { cta: "عرض سعر مجاني", menu: "القائمة", close: "إغلاق", account: "حسابي", login: "تسجيل الدخول" },
     hero: { tag: "تغليف وتخصيص السيارات · الدار البيضاء", cta: "احجز موعداً" },
