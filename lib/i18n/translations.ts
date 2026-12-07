@@ -13,6 +13,23 @@ export const LANGS: Lang[] = ["fr", "en", "ar"]
 export const RTL_LANGS: Lang[] = ["ar"]
 
 const fr = {
+  vi: {
+    nav: { cta: "Devis gratuit", menu: "Menu", close: "Fermer", account: "Mon compte", login: "Connexion" },
+    hero: { tag: "Covering & personnalisation automobile · Casablanca", cta: "Prendre rendez-vous" },
+    reel: { title: "Nos réalisations", label: "Voir la galerie" },
+    wrap: { eyebrow: "Service", title: "Covering complet", text: "Transformation complète du véhicule en vinyle premium — mat, satin, brillant, chrome ou carbone.", cta: "Demander un devis" },
+    quote: { label: "Devis gratuit", title: "Ton projet, chiffré en 24h", text: "Décris ta caisse et la finition souhaitée. On te recontacte avec une estimation, sans compte à créer.", cta: "Demander un devis" },
+    ppf: { eyebrow: "Protection", title: "Film de protection PPF", text: "Un film invisible qui encaisse les éclats, rayures et agressions de la route à la place de ta peinture.", cta: "En savoir plus" },
+    story: { title: "Casablanca, Maroc.", text: "Au cœur de Casablanca, Carbon Maroc transforme les véhicules en chefs-d'œuvre depuis plus de dix ans. Précision technique, créativité audacieuse, matériaux premium — chaque projet est une collaboration entre notre expertise et ta vision." },
+    f1: { eyebrow: "Service", title: "Chrome delete", text: "Finitions noir mat ou brillant pour un look moderne et agressif.", cta: "Voir le service" },
+    f2: { eyebrow: "Service", title: "Traitement céramique", text: "Protection longue durée avec une brillance miroir qui dure des années.", cta: "Voir le service" },
+    f3: { eyebrow: "Galerie", title: "Dernières transformations", text: "Golf 8 GTD, Seat Leon FR, Audi, Mercedes… découvre nos derniers projets.", cta: "Voir tout" },
+    f4: { eyebrow: "Service", title: "Détailing", text: "Services de détailing professionnels pour garder ta caisse fraîche comme en showroom.", cta: "Prendre rendez-vous" },
+    f5: { eyebrow: "Espace client", title: "Suis ton projet", text: "Devis, rendez-vous, favoris et configurations — tout au même endroit.", cta: "Créer un compte" },
+    shop: { title: "Services", all: "Tous les services", a: { eyebrow: "Rendez-vous", title: "Réserve ton créneau à l'atelier", cta: "Prendre RDV" }, b: { eyebrow: "Finitions", title: "Mat · Satin · Brillant · Chrome · Carbone", cta: "Choisir une finition" } },
+    news: { title: "Dernières réalisations", all: "Voir tout" },
+    foot: { whatsapp: "WhatsApp", whatsappText: "Réponse rapide pour un devis, un conseil ou un rendez-vous. 7j/7.", legal: ["Devis", "Rendez-vous", "Galerie", "Connexion"], box: "Casablanca, Maroc", hours: "Lun–Sam · 9h–19h", rights: "Tous droits réservés." },
+  },
   game: {
     boot: {
       loading: "CHARGEMENT",
@@ -213,6 +230,23 @@ const fr = {
 }
 
 const en: typeof fr = {
+  vi: {
+    nav: { cta: "Free quote", menu: "Menu", close: "Close", account: "My account", login: "Log in" },
+    hero: { tag: "Car wrapping & customization · Casablanca", cta: "Book an appointment" },
+    reel: { title: "Our work", label: "View gallery" },
+    wrap: { eyebrow: "Service", title: "Full wrap", text: "Complete vehicle transformation in premium vinyl — matte, satin, gloss, chrome or carbon.", cta: "Request a quote" },
+    quote: { label: "Free quote", title: "Your project, priced in 24h", text: "Describe your ride and the finish you want. We get back to you with an estimate, no account needed.", cta: "Request a quote" },
+    ppf: { eyebrow: "Protection", title: "Paint protection film", text: "An invisible film that takes the chips, scratches and road damage instead of your paint.", cta: "Learn more" },
+    story: { title: "Casablanca, Morocco.", text: "In the heart of Casablanca, Carbon Maroc has been turning vehicles into masterpieces for over ten years. Technical precision, bold creativity, premium materials — every project is a collaboration between our expertise and your vision." },
+    f1: { eyebrow: "Service", title: "Chrome delete", text: "Sleek matte or gloss black finishes for a modern, aggressive look.", cta: "See service" },
+    f2: { eyebrow: "Service", title: "Ceramic coating", text: "Long-lasting protection with a mirror-like shine that lasts for years.", cta: "See service" },
+    f3: { eyebrow: "Gallery", title: "Latest transformations", text: "Golf 8 GTD, Seat Leon FR, Audi, Mercedes… browse our latest projects.", cta: "View all" },
+    f4: { eyebrow: "Service", title: "Detailing", text: "Professional detailing to keep your ride showroom fresh.", cta: "Book now" },
+    f5: { eyebrow: "Client area", title: "Track your project", text: "Quotes, bookings, favourites and configurations — all in one place.", cta: "Create an account" },
+    shop: { title: "Services", all: "All services", a: { eyebrow: "Booking", title: "Reserve your slot at the shop", cta: "Book now" }, b: { eyebrow: "Finishes", title: "Matte · Satin · Gloss · Chrome · Carbon", cta: "Pick a finish" } },
+    news: { title: "Latest work", all: "View all" },
+    foot: { whatsapp: "WhatsApp", whatsappText: "Fast replies for a quote, advice or a booking. 7 days a week.", legal: ["Quote", "Booking", "Gallery", "Log in"], box: "Casablanca, Morocco", hours: "Mon–Sat · 9am–7pm", rights: "All rights reserved." },
+  },
   game: {
     boot: {
       loading: "LOADING",
@@ -413,6 +447,23 @@ const en: typeof fr = {
 }
 
 const ar: typeof fr = {
+  vi: {
+    nav: { cta: "عرض سعر مجاني", menu: "القائمة", close: "إغلاق", account: "حسابي", login: "تسجيل الدخول" },
+    hero: { tag: "تغليف وتخصيص السيارات · الدار البيضاء", cta: "احجز موعداً" },
+    reel: { title: "أعمالنا", label: "عرض المعرض" },
+    wrap: { eyebrow: "خدمة", title: "تغليف كامل", text: "تحويل كامل للسيارة بفينيل فاخر — مطفي، ساتان، لامع، كروم أو كربون.", cta: "اطلب عرض سعر" },
+    quote: { label: "عرض سعر مجاني", title: "مشروعك، مُسعَّر خلال 24 ساعة", text: "صف سيارتك واللمسة النهائية المطلوبة. نعاود الاتصال بك بتقدير، دون الحاجة لحساب.", cta: "اطلب عرض سعر" },
+    ppf: { eyebrow: "حماية", title: "فيلم حماية الطلاء PPF", text: "فيلم غير مرئي يتحمّل الخدوش والصدمات وأضرار الطريق بدلاً من طلائك.", cta: "اعرف المزيد" },
+    story: { title: "الدار البيضاء، المغرب.", text: "في قلب الدار البيضاء، تحوّل كاربون المغرب السيارات إلى تحف فنية منذ أكثر من عشر سنوات. دقة تقنية، إبداع جريء، مواد فاخرة — كل مشروع تعاون بين خبرتنا ورؤيتك." },
+    f1: { eyebrow: "خدمة", title: "إزالة الكروم", text: "لمسات سوداء مطفية أو لامعة لمظهر عصري وجريء.", cta: "عرض الخدمة" },
+    f2: { eyebrow: "خدمة", title: "طلاء سيراميك", text: "حماية طويلة الأمد بلمعان كالمرآة يدوم سنوات.", cta: "عرض الخدمة" },
+    f3: { eyebrow: "المعرض", title: "أحدث التحويلات", text: "Golf 8 GTD، Seat Leon FR، Audi، Mercedes… تصفّح أحدث مشاريعنا.", cta: "عرض الكل" },
+    f4: { eyebrow: "خدمة", title: "تلميع وتفصيل", text: "خدمات تلميع احترافية للحفاظ على سيارتك كأنها جديدة.", cta: "احجز الآن" },
+    f5: { eyebrow: "فضاء العميل", title: "تابع مشروعك", text: "عروض الأسعار، المواعيد، المفضلة والتكوينات — كلها في مكان واحد.", cta: "أنشئ حساباً" },
+    shop: { title: "الخدمات", all: "كل الخدمات", a: { eyebrow: "حجز", title: "احجز موعدك في الورشة", cta: "احجز الآن" }, b: { eyebrow: "اللمسات النهائية", title: "مطفي · ساتان · لامع · كروم · كربون", cta: "اختر لمسة" } },
+    news: { title: "أحدث الأعمال", all: "عرض الكل" },
+    foot: { whatsapp: "واتساب", whatsappText: "ردود سريعة لعرض سعر أو نصيحة أو حجز. 7 أيام في الأسبوع.", legal: ["عرض سعر", "موعد", "المعرض", "تسجيل الدخول"], box: "الدار البيضاء، المغرب", hours: "الإثنين–السبت · 9ص–7م", rights: "جميع الحقوق محفوظة." },
+  },
   game: {
     boot: {
       loading: "جارٍ التحميل",

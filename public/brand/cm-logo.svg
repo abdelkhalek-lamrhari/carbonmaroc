@@ -1,0 +1,61 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5b2bd6"/>
+      <stop offset="0.28" stop-color="#9a3fd1"/>
+      <stop offset="0.52" stop-color="#ff5fb0"/>
+      <stop offset="0.74" stop-color="#ff8a5c"/>
+      <stop offset="1" stop-color="#ffc247"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe68a"/>
+      <stop offset="1" stop-color="#ff7a4a"/>
+    </linearGradient>
+    <clipPath id="letters"><text x="600" y="640" text-anchor="middle" font-family="Titan One" font-size="640" letter-spacing="-30" >CM</text></clipPath>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+    <filter id="wmshadow" x="-10%" y="-10%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="6" flood-color="#2a0640" flood-opacity="0.6"/>
+    </filter>
+    
+<g id="palm">
+  <path d="M0 0 C-60 -25 -120 -15 -165 35 C-110 10 -60 10 -2 24 Z"/>
+  <path d="M0 0 C-35 -50 -80 -62 -125 -50 C-80 -46 -45 -26 -4 10 Z"/>
+  <path d="M0 0 C-12 -60 2 -110 50 -135 C24 -100 20 -50 10 6 Z"/>
+  <path d="M0 0 C35 -50 95 -62 150 -36 C95 -36 45 -18 12 12 Z"/>
+  <path d="M0 0 C55 -10 115 15 150 60 C100 32 55 24 10 24 Z"/>
+  <path d="M0 0 C45 25 80 70 88 130 C66 84 40 48 2 30 Z"/>
+  <path d="M0 0 C-50 25 -80 70 -90 130 C-66 84 -38 48 -2 30 Z"/>
+  <path d="M-6 0 C-18 90 -16 190 4 300 L26 300 C14 190 12 90 10 0 Z"/>
+</g>
+  </defs>
+
+  <g transform="translate(600 450) skewX(-10) translate(-600 -450)" filter="url(#shadow)">
+    <!-- outer magenta/purple stroke -->
+    <text x="600" y="640" text-anchor="middle" font-family="Titan One" font-size="640" letter-spacing="-30" fill="#4a0f6e" stroke="#4a0f6e" stroke-width="56" stroke-linejoin="round">CM</text>
+    <text x="600" y="640" text-anchor="middle" font-family="Titan One" font-size="640" letter-spacing="-30" fill="#c21a8c" stroke="#c21a8c" stroke-width="40" stroke-linejoin="round">CM</text>
+    <!-- white inner stroke -->
+    <text x="600" y="640" text-anchor="middle" font-family="Titan One" font-size="640" letter-spacing="-30" fill="#ffffff" stroke="#ffffff" stroke-width="22" stroke-linejoin="round">CM</text>
+    <!-- gradient sky inside the letters -->
+    <g clip-path="url(#letters)">
+      <rect x="0" y="0" width="1200" height="900" fill="url(#sky)"/>
+      <circle cx="760" cy="560" r="150" fill="url(#sun)" opacity="0.95"/>
+      <g fill="#2a0845" opacity="0.55">
+        <use xlink:href="#palm" transform="translate(300 560) scale(1.1)"/>
+        <use xlink:href="#palm" transform="translate(930 520) scale(-1.0 1.0)"/>
+        <use xlink:href="#palm" transform="translate(620 600) scale(0.75)"/>
+      </g>
+      <!-- horizon glow -->
+      <rect x="0" y="560" width="1200" height="340" fill="url(#sun)" opacity="0.18"/>
+    </g>
+  </g>
+
+  
+  <!-- wordmark -->
+  <g font-family="Titan One" text-anchor="middle" fill="#ffffff" stroke="#4a0f6e" stroke-linejoin="round" paint-order="stroke" filter="url(#wmshadow)">
+    <text x="600" y="470" font-size="200" letter-spacing="-4" stroke-width="22">carbon</text>
+    <text x="600" y="650" font-size="200" letter-spacing="-4" stroke-width="22">maroc</text>
+  </g>
+</svg>

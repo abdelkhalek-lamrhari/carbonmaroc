@@ -165,3 +165,38 @@
   .propaganda { grid-template-columns: 1fr; gap: 12px; border-radius: 28px; padding: 24px; }
   .story { padding: 90px 0 40px; }
 }
+
+/* ── Carbon Maroc additions ─────────────────────────────── */
+.wordmark { display: inline-flex; flex-direction: column; align-items: center; line-height: .86; }
+.wordmark .display { font-size: clamp(64px, 11vw, 150px); color: #fff; letter-spacing: -0.01em; text-shadow: 0 10px 40px rgba(0,0,0,.6); }
+.wordmark .display.grad { background: linear-gradient(90deg, #ffb7d5, #ff8fb0 40%, #ffd6a8); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 10px 30px rgba(0,0,0,.5)); }
+.wordmark.sm .display { font-size: 44px; }
+.vi-hero .wordmark { animation: rise 1.2s .2s cubic-bezier(.2,.8,.2,1) both; }
+.vi-foot .endlogo { width: auto; }
+.vi-nav .mark { letter-spacing: 0; }
+.propaganda { display: grid; transition: border-color .3s, background .3s; }
+.propaganda:hover { border-color: rgba(255,255,255,.4); background: rgba(255,255,255,.06); }
+.legal a:hover { color: #fff; }
+.trailer { color: inherit; }
+
+/* menu overlay */
+.vi-menu { position: fixed; inset: 0; z-index: 60; background: rgba(10,9,22,.96); backdrop-filter: blur(16px); display: flex; flex-direction: column; padding: 40px; animation: fade .25s both; }
+.vi-menu-close { position: absolute; top: 28px; right: 40px; width: 48px; height: 48px; border-radius: 999px; background: var(--pink); color: #0e0d1d; font-size: 30px; line-height: 1; }
+.vi-menu nav { margin: auto 0; display: grid; gap: 6px; }
+.vi-menu nav a { font-size: clamp(34px, 5vw, 56px); color: #fff; transition: color .2s, transform .2s; }
+.vi-menu nav a:hover { color: var(--pink); transform: translateX(8px); }
+[dir="rtl"] .vi-menu nav a:hover { transform: translateX(-8px); }
+.vi-menu-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.vi-menu .langs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); }
+.vi-menu .langs button { padding: 6px 14px; border-radius: 999px; font-weight: 600; font-size: 14px; color: #fff; }
+.vi-menu .langs button.on { background: var(--pink); color: #0e0d1d; }
+[dir="rtl"] .vi-menu-close { right: auto; left: 40px; }
+[dir="rtl"] .feature .scrim { background: linear-gradient(270deg, transparent 40%, rgba(14,13,29,.78) 100%); }
+[dir="rtl"] .feature.left .scrim { background: linear-gradient(90deg, transparent 40%, rgba(14,13,29,.78) 100%); }
+@keyframes fade { from { opacity: 0 } to { opacity: 1 } }
+@media (max-width: 900px) { .vi-menu { padding: 24px; } .vi-menu-close { top: 20px; right: 20px; } }
+.vi-nav .mark img { height: 44px; width: auto; display: block; filter: drop-shadow(0 4px 10px rgba(0,0,0,.5)); }
+.vi-foot img.endlogo { width: 280px; margin: 0 auto 70px; }
+.ultimate .art img.key { aspect-ratio: 4/3; object-fit: cover; }
+.vi-hero .logo { width: min(560px, 80vw); }
+@media (max-width: 900px) { .vi-nav .mark img { height: 36px; } .vi-foot img.endlogo { width: 200px; } }
