@@ -330,7 +330,7 @@ export function ViPage() {
         <Feature img="/vi/owner-vice.jpg" c={v.wrap} href="/devis" tone="pink" side="bottom" />
       </main>
 
-      <Bleed img="/vi/wallpaper-1.jpg" />
+      <Bleed img="/vi/casa-twilight.jpg" />
 
       <div className="wrap stack" style={{ marginTop: -80 }}>
         <Quote />
