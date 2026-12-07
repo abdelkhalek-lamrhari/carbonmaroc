@@ -337,7 +337,7 @@ export function ViPage() {
       <Story />
 
       <div className="wrap stack">
-        <Feature img="/vi/music.jpg" c={v.f1} href="/devis" tone="peach" side="left" />
+        <Feature img="/vi/owner-amg.jpg" c={v.f1} href="/devis" tone="peach" side="left" />
         <Feature img="/vi/extended-look.jpg" c={v.f2} href="/devis" tone="lime" />
         <Feature img="/vi/owner-sunset.jpg" c={v.f3} href="/realisations" tone="peach" side="left" />
         <Feature img="/vi/owner-beach.jpg" c={v.f4} href="/rendez-vous" tone="pink" />
