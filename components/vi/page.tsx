@@ -7,6 +7,7 @@ import { useAuth } from "@/lib/supabase/auth-context"
 import { supabase } from "@/lib/supabase/client"
 import { finishLabel, type Project } from "@/lib/supabase/types"
 import { LANGS, LANG_LABELS } from "@/lib/i18n/translations"
+import { Intro } from "./intro"
 import "./vi.css"
 
 const WA = "https://wa.me/212604393431"
@@ -315,6 +316,7 @@ export function ViPage() {
   const v = d.vi
   return (
     <div className="vi">
+      <Intro />
       <Nav />
       <Hero />
 
