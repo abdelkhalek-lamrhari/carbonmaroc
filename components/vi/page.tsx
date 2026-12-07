@@ -102,7 +102,7 @@ function Ultimate() {
   return (
     <Reveal>
       <article className="vi-card ultimate">
-        <img className="bg" src="/vi/ultimate-bg.jpg" alt="" />
+        <img className="bg" src="/vi/ultimate-bg2.jpg" alt="" />
         <div className="scrim" />
         <div className="art">
           <span className="label">Ultimate Edition</span>
