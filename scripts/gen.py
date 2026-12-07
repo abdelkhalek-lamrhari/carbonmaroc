@@ -15,7 +15,7 @@ p.add_argument("--seed", type=int, default=0); p.add_argument("--n", type=int, d
 a = p.parse_args()
 
 pipe = StableDiffusionPipeline.from_pretrained("Lykon/dreamshaper-8", torch_dtype=torch.float16, safety_checker=None)
-pipe.scheduler = DPMSolverMultistepScheduler.from_config(pipe.scheduler.config, use_karras_sigmas=True)
+pipe.scheduler = DPMSolverMultistepScheduler.from_config(pipe.scheduler.config, algorithm_type="dpmsolver++", use_karras_sigmas=True, final_sigmas_type="sigma_min")
 pipe = pipe.to("cuda")
 pipe.enable_attention_slicing()
 pipe.enable_vae_tiling()
