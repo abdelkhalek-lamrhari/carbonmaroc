@@ -200,3 +200,5 @@
 .ultimate .art img.key { aspect-ratio: 4/3; object-fit: cover; }
 .vi-hero .logo { width: min(560px, 80vw); }
 @media (max-width: 900px) { .vi-nav .mark img { height: 36px; } .vi-foot img.endlogo { width: 200px; } }
+.vi-hero img.bg, .bleed img { object-position: 28% 50%; }
+@media (min-width: 900px) { .vi-hero img.bg, .bleed img { object-position: 50% 50%; } }

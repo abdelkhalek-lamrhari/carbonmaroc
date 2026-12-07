@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Local Stable Diffusion on the GTX 1050 Ti (4 GB).
-Usage: python3 scripts/gen.py out.png "prompt" [--w 768 --h 432 --steps 24 --seed 1]
+"""Local Stable Diffusion on the GTX 1050 Ti (4 GB, Pascal sm_61 → needs torch ≤ 2.7).
+Run with the venv:  ~/.venvs/sd/bin/python scripts/gen.py out.png "prompt" [--w 768 --h 432 --steps 24 --seed 1]
 Model: Lykon/dreamshaper-8 (SD1.5 finetune, fp16 ≈ 2 GB VRAM) — good at stylised art.
 """
 import argparse, torch
@@ -18,7 +18,7 @@ pipe = StableDiffusionPipeline.from_pretrained("Lykon/dreamshaper-8", torch_dtyp
 pipe.scheduler = DPMSolverMultistepScheduler.from_config(pipe.scheduler.config, algorithm_type="dpmsolver++", use_karras_sigmas=True, final_sigmas_type="sigma_min")
 pipe = pipe.to("cuda")
 pipe.enable_attention_slicing()
-pipe.enable_vae_tiling()
+pipe.vae.enable_tiling()
 
 for i in range(a.n):
     g = torch.Generator("cuda").manual_seed(a.seed + i)
