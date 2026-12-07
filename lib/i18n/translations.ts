@@ -14,6 +14,7 @@ export const RTL_LANGS: Lang[] = ["ar"]
 
 const fr = {
   vi: {
+    rolls: { title: "Vinyles", hint: "Survole un rouleau pour le dérouler", text: "Vinyle premium coulé, garanti 5 ans, pose en atelier à Casablanca.", cta: "Demander ce vinyle", finishes: { gloss: "Brillant", satin: "Satin", matte: "Mat", metallic: "Métallisé", chrome: "Chrome" } },
     nav: { cta: "Devis gratuit", menu: "Menu", close: "Fermer", account: "Mon compte", login: "Connexion" },
     hero: { tag: "Covering & personnalisation automobile · Casablanca", cta: "Prendre rendez-vous" },
     reel: { title: "Nos réalisations", label: "Voir la galerie" },
@@ -231,6 +232,7 @@ const fr = {
 
 const en: typeof fr = {
   vi: {
+    rolls: { title: "Vinyls", hint: "Hover a roll to unroll it", text: "Premium cast vinyl, 5-year warranty, installed at our Casablanca shop.", cta: "Request this vinyl", finishes: { gloss: "Gloss", satin: "Satin", matte: "Matte", metallic: "Metallic", chrome: "Chrome" } },
     nav: { cta: "Free quote", menu: "Menu", close: "Close", account: "My account", login: "Log in" },
     hero: { tag: "Car wrapping & customization · Casablanca", cta: "Book an appointment" },
     reel: { title: "Our work", label: "View gallery" },
@@ -448,6 +450,7 @@ const en: typeof fr = {
 
 const ar: typeof fr = {
   vi: {
+    rolls: { title: "الفينيل", hint: "مرّر فوق لفافة لفردها", text: "فينيل مصبوب فاخر، ضمان 5 سنوات، تركيب في ورشتنا بالدار البيضاء.", cta: "اطلب هذا الفينيل", finishes: { gloss: "لامع", satin: "ساتان", matte: "مطفي", metallic: "معدني", chrome: "كروم" } },
     nav: { cta: "عرض سعر مجاني", menu: "القائمة", close: "إغلاق", account: "حسابي", login: "تسجيل الدخول" },
     hero: { tag: "تغليف وتخصيص السيارات · الدار البيضاء", cta: "احجز موعداً" },
     reel: { title: "أعمالنا", label: "عرض المعرض" },

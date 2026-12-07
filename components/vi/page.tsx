@@ -8,6 +8,7 @@ import { supabase } from "@/lib/supabase/client"
 import { finishLabel, type Project } from "@/lib/supabase/types"
 import { LANGS, LANG_LABELS } from "@/lib/i18n/translations"
 import { Intro } from "./intro"
+import { Rolls } from "./rolls"
 import "./vi.css"
 
 const WA = "https://wa.me/212604393431"
@@ -57,6 +58,7 @@ function Nav() {
   }, [open])
   const links = [
     { href: "/#services", l: d.nav.services },
+    { href: "/#vinyles", l: d.vi.rolls.title },
     { href: "/realisations", l: d.nav.gallery },
     { href: "/devis", l: d.nav.devis },
     { href: "/rendez-vous", l: d.nav.rdv },
@@ -344,6 +346,7 @@ export function ViPage() {
         <Feature img="/vi/owner-vice.jpg" c={v.f5} href="/signup" tone="peach" side="left" />
       </div>
 
+      <Rolls />
       <Services />
       <LatestWork />
       <Footer />
