@@ -158,7 +158,7 @@ function Quote() {
   return (
     <Reveal>
       <article className="vi-card ultimate" id="devis">
-        <img className="bg" src="/vi/ultimate-bg2.jpg" alt="" />
+        <img className="bg" src="/vi/casa-sunset.jpg" alt="" />
         <div className="scrim" />
         <div className="art">
           <span className="label">{d.vi.quote.label}</span>
@@ -344,7 +344,7 @@ export function ViPage() {
 
       <div className="wrap stack">
         <Feature img="/vi/owner-amg.jpg" c={v.f1} href="/devis" tone="peach" side="left" />
-        <Feature img="/vi/extended-look.jpg" c={v.f2} href="/devis" tone="lime" />
+        <Feature img="/vi/wallpaper-2.jpg" c={v.f2} href="/devis" tone="lime" />
         <Feature img="/vi/owner-sunset.jpg" c={v.f3} href="/realisations" tone="peach" side="left" />
         <Feature img="/vi/owner-beach.jpg" c={v.f4} href="/rendez-vous" tone="pink" />
         <Feature img="/vi/owner-vice.jpg" c={v.f5} href="/signup" tone="peach" side="left" />

@@ -27,3 +27,6 @@ yarn-error.log*
 next-env.d.ts
 # logs
 *.log
+
+# local source material (not for the repo)
+imgsdownloadedtoclone/
