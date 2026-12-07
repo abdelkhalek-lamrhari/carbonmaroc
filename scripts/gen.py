@@ -4,6 +4,7 @@ Run with the venv:  ~/.venvs/sd/bin/python scripts/gen.py out.png "prompt" [--w 
 Model: Lykon/dreamshaper-8 (SD1.5 finetune, fp16 ≈ 2 GB VRAM) — good at stylised art.
 """
 import argparse, torch
+torch.backends.cudnn.enabled = False  # Pascal + cuDNN 9 fp16 convs fail with "unable to find an engine"
 from diffusers import StableDiffusionPipeline, DPMSolverMultistepScheduler
 
 p = argparse.ArgumentParser()
@@ -14,7 +15,7 @@ p.add_argument("--steps", type=int, default=24); p.add_argument("--cfg", type=fl
 p.add_argument("--seed", type=int, default=0); p.add_argument("--n", type=int, default=1)
 a = p.parse_args()
 
-pipe = StableDiffusionPipeline.from_pretrained("Lykon/dreamshaper-8", torch_dtype=torch.float16, safety_checker=None)
+pipe = StableDiffusionPipeline.from_pretrained("Lykon/dreamshaper-8", dtype=torch.float16, safety_checker=None)
 pipe.scheduler = DPMSolverMultistepScheduler.from_config(pipe.scheduler.config, algorithm_type="dpmsolver++", use_karras_sigmas=True, final_sigmas_type="sigma_min")
 pipe = pipe.to("cuda")
 pipe.enable_attention_slicing()

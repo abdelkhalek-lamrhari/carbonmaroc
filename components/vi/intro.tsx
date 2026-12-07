@@ -48,7 +48,7 @@ export function Intro() {
   if (!show) return null
   return (
     <div className={`intro ${leaving ? "leave" : ""}`} onClick={end} role="presentation">
-      <img className="intro-bg" src="/vi/wallpaper.jpg" alt="" />
+      <img className="intro-bg" src="/vi/wallpaper-1.jpg" alt="" />
       <div className="intro-stars" aria-hidden="true">
         {[0, 1, 2, 3, 4].map((i) => (
           <svg key={i} viewBox="0 0 24 24" style={{ animationDelay: `${0.4 + i * 0.32}s` }}>

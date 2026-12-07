@@ -103,7 +103,7 @@ function Hero() {
   const { d } = useLanguage()
   return (
     <section className="vi-hero" id="top">
-      <img className="bg bg-d" src="/vi/wallpaper.jpg" alt="Carbon Maroc Casablanca" />
+      <img className="bg bg-d" src="/vi/wallpaper-2.jpg" alt="Carbon Maroc Casablanca" />
       <img className="bg bg-m" src="/vi/casa-sunset.jpg" alt="" aria-hidden="true" />
       <div className="inner">
         <h1 className="sr-only">Carbon Maroc Casablanca</h1>
@@ -330,7 +330,7 @@ export function ViPage() {
         <Feature img="/vi/owner-vice.jpg" c={v.wrap} href="/devis" tone="pink" side="bottom" />
       </main>
 
-      <Bleed img="/vi/casa-twilight.jpg" />
+      <Bleed img="/vi/wallpaper-1.jpg" />
 
       <div className="wrap stack" style={{ marginTop: -80 }}>
         <Quote />
