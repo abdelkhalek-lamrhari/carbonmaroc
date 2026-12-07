@@ -115,7 +115,7 @@ function Reel() {
   return (
     <Reveal>
       <Link href="/realisations" className="vi-card trailer">
-        <img className="bg" src="/vi/launch-trailer.jpg" alt="" />
+        <img className="bg" src="/vi/owner-sunset.jpg" alt="" />
         <div className="scrim" />
         <span className="play" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z" /></svg>
@@ -156,7 +156,7 @@ function Quote() {
         <div className="scrim" />
         <div className="art">
           <span className="label">{d.vi.quote.label}</span>
-          <img className="key" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/golf8-gtd-XUnAKwV4NRrrdrUgg147gbVjWcal1x.jpeg" alt="VW Golf 8 GTD — covering complet par Carbon Maroc" />
+          <img className="key cut" src="/vi/owner-cut.png" alt="Carbon Maroc" />
         </div>
         <div className="copy">
           <h4 className="display">{d.vi.quote.title}</h4>
@@ -322,14 +322,14 @@ export function ViPage() {
 
       <main className="wrap stack" style={{ marginTop: -40 }}>
         <Reel />
-        <Feature img="/vi/extended-look.jpg" c={v.wrap} href="/devis" tone="pink" side="bottom" />
+        <Feature img="/vi/owner-vice.jpg" c={v.wrap} href="/devis" tone="pink" side="bottom" />
       </main>
 
       <Bleed img="/vi/casa-twilight.jpg" />
 
       <div className="wrap stack" style={{ marginTop: -80 }}>
         <Quote />
-        <Feature img="/vi/vintage-pack.jpg" c={v.ppf} href="/devis" tone="lime" />
+        <Feature img="/vi/owner-beach.jpg" c={v.ppf} href="/devis" tone="lime" />
       </div>
 
       <Bleed img="/vi/casa-sunset.jpg" />
@@ -339,9 +339,9 @@ export function ViPage() {
       <div className="wrap stack">
         <Feature img="/vi/music.jpg" c={v.f1} href="/devis" tone="peach" side="left" />
         <Feature img="/vi/extended-look.jpg" c={v.f2} href="/devis" tone="lime" />
-        <Feature img="/vi/launch-trailer.jpg" c={v.f3} href="/realisations" tone="peach" side="left" />
-        <Feature img="/vi/gallery.jpg" c={v.f4} href="/rendez-vous" tone="pink" />
-        <Feature img="/vi/vintage-pack.jpg" c={v.f5} href="/signup" tone="peach" side="left" />
+        <Feature img="/vi/owner-sunset.jpg" c={v.f3} href="/realisations" tone="peach" side="left" />
+        <Feature img="/vi/owner-beach.jpg" c={v.f4} href="/rendez-vous" tone="pink" />
+        <Feature img="/vi/owner-vice.jpg" c={v.f5} href="/signup" tone="peach" side="left" />
       </div>
 
       <Services />
