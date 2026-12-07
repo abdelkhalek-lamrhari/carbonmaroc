@@ -1,6 +1,6 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Bebas_Neue, Urbanist, Rye, Archivo, Pirata_One } from "next/font/google"
+import { Bebas_Neue, Urbanist, Rye, Archivo, Pirata_One, Anton, Inter } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { FloatingChat } from "@/components/chat/floating-chat"
 import { Toaster } from "@/components/ui/sonner"
@@ -32,6 +32,9 @@ const pirata = Pirata_One({
   variable: "--font-pirata",
 })
 
+const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton" })
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
+
 const oldStar = Rye({
   weight: "400",
   subsets: ["latin"],
@@ -61,12 +64,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" className="dark">
-      <body className={`${urbanist.variable} ${bebasNeue.variable} ${oldStar.variable} ${archivo.variable} ${pirata.variable} font-sans antialiased`}>
+      <body className={`${urbanist.variable} ${bebasNeue.variable} ${oldStar.variable} ${archivo.variable} ${pirata.variable} ${anton.variable} ${inter.variable} font-sans antialiased`}>
         <AuthProvider>
           <LanguageProvider>
             {children}
             <Toaster position="top-center" richColors />
-            <FloatingChat />
           </LanguageProvider>
         </AuthProvider>
         <Analytics />

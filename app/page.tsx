@@ -1,5 +1,5 @@
-import { Game } from "@/components/game/game"
+import { ViPage } from "@/components/vi/page"
 
 export default function Home() {
-  return <Game />
+  return <ViPage />
 }
