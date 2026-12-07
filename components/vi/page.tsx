@@ -156,7 +156,7 @@ function Quote() {
         <div className="scrim" />
         <div className="art">
           <span className="label">{d.vi.quote.label}</span>
-          <img className="key cut" src="/vi/owner-cut.png" alt="Carbon Maroc" />
+          <img className="key" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/golf8-gtd-XUnAKwV4NRrrdrUgg147gbVjWcal1x.jpeg" alt="VW Golf 8 GTD — covering complet par Carbon Maroc" />
         </div>
         <div className="copy">
           <h4 className="display">{d.vi.quote.title}</h4>
@@ -199,7 +199,7 @@ function Services() {
       <div className="shop">
         <Reveal>
           <article className="vi-card">
-            <img className="bg" src="/vi/merch.jpg" alt="" />
+            <img className="bg" src="/vi/casa-twilight.jpg" alt="" />
             <div className="scrim" />
             <div className="copy">
               <span className="eyebrow">{d.vi.shop.a.eyebrow}</span>
