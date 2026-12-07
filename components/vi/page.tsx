@@ -156,7 +156,7 @@ function Quote() {
         <div className="scrim" />
         <div className="art">
           <span className="label">{d.vi.quote.label}</span>
-          <img className="key" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/golf8-gtd-XUnAKwV4NRrrdrUgg147gbVjWcal1x.jpeg" alt="VW Golf 8 GTD — covering complet par Carbon Maroc" />
+          <img className="key cut" src="/vi/owner-cut.png" alt="Carbon Maroc" />
         </div>
         <div className="copy">
           <h4 className="display">{d.vi.quote.title}</h4>
