@@ -48,7 +48,7 @@ export function Intro() {
   if (!show) return null
   return (
     <div className={`intro ${leaving ? "leave" : ""}`} onClick={end} role="presentation">
-      <img className="intro-bg" src="/vi/casa-sunset.jpg" alt="" />
+      <img className="intro-bg" src="/vi/wallpaper.jpg" alt="" />
       <div className="intro-stars" aria-hidden="true">
         {[0, 1, 2, 3, 4].map((i) => (
           <svg key={i} viewBox="0 0 24 24" style={{ animationDelay: `${0.4 + i * 0.32}s` }}>
@@ -56,7 +56,7 @@ export function Intro() {
           </svg>
         ))}
       </div>
-      <img className="intro-logo" src="/brand/cm-logo.png" alt="Carbon Maroc" />
+      <div className="intro-logo" aria-hidden="true" />
       <div className="intro-tag">Casablanca · Covering & personnalisation</div>
       <div className="intro-skip">Appuie pour passer</div>
     </div>
