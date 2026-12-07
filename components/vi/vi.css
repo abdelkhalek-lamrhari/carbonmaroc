@@ -323,3 +323,10 @@
   .vi-hero img.bg { object-position: 50% 50%; filter: brightness(.8); }
   .vi-hero::after { background: linear-gradient(180deg, rgba(14,13,29,.4) 0%, rgba(14,13,29,.55) 35%, rgba(14,13,29,.55) 65%, rgba(14,13,29,.95) 100%); }
 }
+.vi-hero .bg-m { display: none; }
+@media (max-width: 900px) {
+  .vi-hero .bg-d { display: none; }
+  .vi-hero .bg-m { display: block; object-position: 30% 50%; filter: none; }
+  .vi-hero .logo-m { margin-top: 26vh; }
+  .vi-hero::after { background: linear-gradient(180deg, rgba(14,13,29,.25) 0%, transparent 30%, transparent 60%, rgba(14,13,29,.95) 100%); }
+}

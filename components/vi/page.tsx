@@ -103,7 +103,8 @@ function Hero() {
   const { d } = useLanguage()
   return (
     <section className="vi-hero" id="top">
-      <img className="bg" src="/vi/wallpaper.jpg" alt="Carbon Maroc Casablanca" />
+      <img className="bg bg-d" src="/vi/wallpaper.jpg" alt="Carbon Maroc Casablanca" />
+      <img className="bg bg-m" src="/vi/casa-sunset.jpg" alt="" aria-hidden="true" />
       <div className="inner">
         <h1 className="sr-only">Carbon Maroc Casablanca</h1>
         <img className="logo logo-m" src="/brand/cm-logo.png" alt="" aria-hidden="true" />
